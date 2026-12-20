@@ -110,7 +110,8 @@ def main():
     names = os.listdir("/input")
     name = names[0]
     with open("/input/" + name, "rb") as handle:
-        data = handle.read().strip()
+        # Strip only the line end, never a letter of the line itself.
+        data = handle.read().rstrip(b"\r\n")
     result = encode(data)
     stem = name[:-3] if name.endswith(".in") else name
     os.makedirs("/output", exist_ok=True)
